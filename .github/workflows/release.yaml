@@ -106,6 +106,7 @@ jobs:
           mkdir -p "$stage/SKSE/Plugins"
           cp bin/FloatingDamageNG.dll bin/FloatingDamageNG.pdb "$stage/SKSE/Plugins/"
           cp -r "Skyrim/Data/SKSE/Plugins/FloatingDamageNG" "$stage/SKSE/Plugins/"
+          cp -r bin/Docs "$stage/"
           7z a -t7z -mx=9 "${stage}.7z" "$stage"
           echo "archive=${stage}.7z" >> "$GITHUB_OUTPUT"
           echo "Built ${stage}.7z:"

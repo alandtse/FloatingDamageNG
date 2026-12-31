@@ -39,6 +39,7 @@
 namespace logger = SKSE::log;
 
 #include "SKSEMenuFramework.h"
+#include <EmbedLicenses/MenuPage.h>
 
 #include "CombatLog.h"
 #include "DevBench.h"
@@ -948,6 +949,7 @@ namespace FDNG::UI
 		SKSEMenuFramework::AddSectionItem("Numbers", RenderNumbers);
 		SKSEMenuFramework::AddSectionItem("Analytics & Debug", RenderAnalytics);
 		SKSEMenuFramework::AddSectionItem("Combat Stats", RenderStats);
+		EmbedLicenses::AddMenuPage({ "Floating Damage NG is licensed under the GPL-3.0, without any warranty.", "Source: https://github.com/alandtse/FloatingDamageNG" });
 		logger::info("Registered SMF pages (framework v{:.1f}).", SKSEMenuFramework::GetMenuFrameworkVersion());
 	}
 }

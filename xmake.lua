@@ -35,6 +35,8 @@ add_requires("nlohmann_json") -- imgui-vr-helper client SDK + devbench tool payl
 add_requires("imgui-vr-helper-api 1.5.2") -- VR world-quad client API (LGPL, source-form)
 add_requires("skse-menu-framework-api 3.7.0") -- optional in-game config UI host (LGPL header)
 add_requires("devbench-api 1.5.0") -- optional MCP/REST stats exposure (MIT)
+add_repositories("embed-licenses https://github.com/alandtse/embed-licenses.git v0.2.0")
+add_requires("embed-licenses")
 
 -- The SMF-hosted config UI lives in its own PCH-free static lib: the SMF
 -- client header's cimgui-style typedefs cannot coexist with the real imgui.h
@@ -43,7 +45,7 @@ target("FloatingDamageNG-UI")
 set_kind("static")
 set_warnings("all") -- third-party SMF/CommonLib headers compile in this TU without the PCH's suppressions
 add_deps("commonlibsse-ng")
-add_packages("skse-menu-framework-api")
+add_packages("skse-menu-framework-api", "embed-licenses")
 add_defines("_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING") -- SMF header uses std::wstring_convert
 add_defines("UNICODE", "_UNICODE") -- SMF header passes a wide string to GetModuleHandle
 add_files("src/UI.cpp")
@@ -62,7 +64,7 @@ target_end()
 
 target("FloatingDamageNG")
 add_deps("commonlibsse-ng", "FloatingDamageNG-UI")
-add_packages("imgui", "simpleini", "nlohmann_json", "imgui-vr-helper-api", "devbench-api")
+add_packages("imgui", "simpleini", "nlohmann_json", "imgui-vr-helper-api", "devbench-api", "embed-licenses")
 
 set_basename("FloatingDamageNG")
 
@@ -87,6 +89,9 @@ add_files("src/**.cpp|UI.cpp")
 add_headerfiles("src/**.h")
 
 add_includedirs("src", "api") -- api/: the public client header (LGPL), also compiled here for its message types
+add_rules("@embed-licenses/embed", {
+    bundled = { "lib/commonlibsse-ng", "lib/commonlibsse-ng/extern/*" },
+})
 set_pcxxheader("src/pch.h")
 
 -- Auto-deploy on build. Looks at, in order:
