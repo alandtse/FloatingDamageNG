@@ -73,6 +73,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path staging | Out-Null
           Copy-Item "$out/FloatingDamageNG.dll" staging/
           Copy-Item "$out/FloatingDamageNG.pdb" staging/
+          Copy-Item "$out/Docs" staging/Docs -Recurse
 
       - name: Upload binaries
         uses: actions/upload-artifact@v7
